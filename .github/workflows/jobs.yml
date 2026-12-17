@@ -1,7 +1,7 @@
 name: validate files
 on: push
 jobs:
-  validate html file:
+  validate-html-file:
     runs-on: ubuntu-latest
 
     steps:
@@ -11,18 +11,18 @@ jobs:
       - name: validate html files
         run: test -f index.html
 
-  validate js file:
+  validate-js-file:
     runs-on: ubuntu-latest
 
     steps:
       - name: checkout repo code
         uses: actions/checkout@v4
 
-      - name : validate script js
+      - name: validate script js
         run: test -f script.js
 
-  validate code:
-    needs: [validate html file, validate js file]
+  validate-code:
+    needs: [validate-html-file, validate-js-file]
     runs-on: ubuntu-latest
 
     steps:
